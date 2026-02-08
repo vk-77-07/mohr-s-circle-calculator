@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mohr's Circle Calculator - Group 13</title>
+
+<!-- Latest Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #e2e8f0;
+        padding: 20px 0;
+    }
+
+    .container-box {
+        max-width: 85%;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h1, h2 {
+        color: #1e3a8a;
+    }
+
+    .section-box {
+        background: #f1f5f9;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+    button {
+        background: linear-gradient(to right, #3b82f6, #2563eb);
+        border: none;
+        color: white;
+        padding: 14px;
+        font-size: 18px;
+        border-radius: 10px;
+    }
+
+    canvas {
+        background: #f8fafc;
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        max-width: 100%;
+    }
+
+    /* Responsive Typography */
+    @media (max-width: 576px) {
+        h1 { font-size: 1.8rem; }
+        h2 { font-size: 1.4rem; }
+        p, li { font-size: 0.95rem; }
+        button { font-size: 16px; padding: 12px; }
+    }
+
+    @media (min-width: 1200px) {
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2rem; }
+        p, li { font-size: 1.15rem; }
+        button { font-size: 20px; padding: 16px; }
+    }
+
+    /* --- Calculator Section Styling --- */
+    .calculator-section {
+        background: #fff8dc;       /* highlighted background */
+        border: 2px solid #e3c584; /* highlighted border */
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .calculator-input {
+        padding: 18px;       /* larger input height */
+        font-size: 20px;     /* larger text */
+        border-radius: 10px; /* slightly bigger corners */
+    }
+
+    .calculator-btn {
+        padding: 22px;       /* larger button padding */
+        font-size: 24px;     /* bigger font */
+        border-radius: 12px; /* slightly bigger corners */
+    }
+
+    @media (max-width: 576px) {
+        .calculator-input {
+            padding: 16px;
+            font-size: 18px;
+        }
+        .calculator-btn {
+            padding: 20px;
+            font-size: 22px;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .calculator-input {
+            padding: 20px;
+            font-size: 22px;
+        }
+        .calculator-btn {
+            padding: 24px;
+            font-size: 26px;
+        }
+    }
+    #results {
+    width: 33%;               /* same as one input field (~col-md-4) */
+    margin: 0 auto 15px auto; /* centers horizontally with bottom margin */
+    font-size: 24px;
+    font-weight: bold;
+    background: #ecfeff;
+    border-left: 6px solid #0284c7;
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+}
+
+
+
+    @media (min-width: 900px) {
+    #results {
+        font-size: 26px;
+    }
+}
+/* Make pan & zoom sliders clearly visible */
+.form-range {
+    accent-color: #1e3a8a;   /* deep blue thumb + track */
+    height: 6px;
+}
+
+.form-range::-webkit-slider-runnable-track {
+    background: #c7d2fe;
+    border-radius: 5px;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: #1e3a8a;
+    border: 2px solid white;
+}
+
+.form-range::-moz-range-track {
+    background: #c7d2fe;
+}
+
+.form-range::-moz-range-thumb {
+    background: #1e3a8a;
+    border: 2px solid white;
+}
+#legend .badge {
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container container-box">
+
+    <!-- TITLE -->
+    <h1 class="text-center mb-4">
+        Mohr's Circle Calculator – <span style="color: #1d1c1c;">Group 13</span>
+    </h1>
+
+    <!-- INTRODUCTION -->
+    <div class="section-box">
+        <h2>1. What is Mohr’s Circle?</h2>
+        <p>
+            Mohr’s Circle is a graphical method used in mechanics of materials to represent the state of plane stress at a point. It provides a visual way to determine principal stresses, maximum shear stress, and the stress on any inclined plane, simplifying stress analysis and helping predict material behavior under various loading conditions.
+        </p>
+    </div>
+
+    <!-- BASIC CONCEPTS -->
+    <div class="section-box">
+        <h2>2. Core Principles of Stress Representation</h2>
+        <p>In a plane stress condition, a material element can experience:</p>
+        <ul>
+            <li>Normal stress in x-direction (σx)</li>
+            <li>Normal stress in y-direction (σy)</li>
+            <li>Shear stress in the xy-plane (τxy)</li>
+        </ul>
+        <p>
+            Mohr’s Circle converts these stresses into a graphical form on a normal stress–shear stress (σ–τ) plane, making stress transformation easier and more visual.
+        </p>
+        <p>
+            This graphical method also allows for quick identification of critical planes where maximum or minimum stresses occur, which is essential for safe structural design.
+        </p>
+    </div>
+
+    <!-- EXPLANATION OF DIAGRAM -->
+    <div class="section-box">
+        <h2>3. Explanation of Mohr’s Circle Diagram</h2>
+        <div class="text-center my-3">
+            <img 
+              src="https://www.researchgate.net/profile/Aurelia-Tanasoiu/publication/262409911/figure/fig1/AS:669572885671949@1536650024396/The-stress-state-of-an-element-and-Mohrs-Circle.ppm"
+              alt="Mohr's Circle Diagram"
+              class="img-fluid rounded shadow"
+            >
+            <p class="mt-2"><i>Figure: Mohr’s Circle for plane stress condition</i></p>
+        </div>
+        <ul>
+            <li>σx and σy represent normal stresses acting on mutually perpendicular faces</li>
+            <li>τxy represents the shear stress acting on the element</li>
+            <li>Horizontal axis represents normal stress (σ)</li>
+            <li>Vertical axis represents shear stress (τ)</li>
+            <li>The center of the circle represents average normal stress (σavg)</li>
+            <li>The radius of the circle represents the stress variation</li>
+            <li>Rightmost point of the circle gives maximum principal stress (σ1)</li>
+            <li>Leftmost point of the circle gives minimum principal stress (σ2)</li>
+            <li>Top and bottom points of the circle give maximum shear stress (τmax)</li>
+            <li>Any point on the circle represents the stress condition at a particular plane orientation</li>
+        </ul>
+        <p>
+            The diagram provides an intuitive way to see how the combination of normal and shear stresses results in principal stresses and maximum shear stress at any plane orientation.
+        </p>
+    </div>
+
+    <!-- GOVERNING EQUATIONS -->
+    <div class="section-box">
+        <h2>4. Key Formulas and Stress Calculations</h2>
+        <p>The main equations for constructing Mohr’s Circle are:</p>
+        <ul>
+            <li>σ<sub>avg</sub> = (σ<sub>x</sub> + σ<sub>y</sub>) / 2</li>
+            <li>R = √[ ((σ<sub>x</sub> − σ<sub>y</sub>) / 2)² + τ<sub>xy</sub>² ]</li>
+            <li>σ<sub>1</sub> = σ<sub>avg</sub> + R</li>
+            <li>σ<sub>2</sub> = σ<sub>avg</sub> − R</li>
+            <li>τ<sub>max</sub> = R</li>
+        </ul>
+        <p><b>Note:</b> All stress values are assumed to be in MPa.</p>
+        <p>
+            These equations are fundamental for stress analysis and form the basis of the Mohr’s Circle graphical construction.
+        </p>
+    </div>
+
+    <!-- HOW TO USE -->
+    <div class="section-box">
+        <h2>5. How to Use the Calculator</h2>
+        <ol>
+            <li>Enter the value of σx (normal stress in x-direction)</li>
+            <li>Enter the value of σy (normal stress in y-direction)</li>
+            <li>Enter the value of τxy (shear stress)</li>
+            <li>Click the Calculate button</li>
+            <li>View the calculated stress values and Mohr’s Circle diagram</li>
+            <li>Use the slider (if provided) to adjust the graph position</li>
+        </ol>
+        <p>
+            Always ensure that the input stresses are in consistent units, and explore different values to see how the circle shifts and changes size dynamically.
+        </p>
+    </div>
+
+    <!-- CALCULATOR SECTION -->
+<div class="calculator-section mb-3">
+    <div class="row g-3 mb-3">
+
+        <div class="col-md-4 col-12">
+            <label class="form-label fw-bold">
+                Normal Stress along X-axis (σ<sub>x</sub>) <span class="text-muted"></span>
+            </label>
+            <input type="number" id="sigmaX" class="form-control calculator-input" placeholder="σx (MPa)">
+        </div>
+
+        <div class="col-md-4 col-12">
+            <label class="form-label fw-bold">
+                Normal Stress along Y-axis (σ<sub>y</sub>) <span class="text-muted"></span>
+            </label>
+            <input type="number" id="sigmaY" class="form-control calculator-input" placeholder="σy (MPa)">
+        </div>
+
+        <div class="col-md-4 col-12">
+            <label class="form-label fw-bold">
+                Shear Stress in XY-plane (τ<sub>xy</sub>) <span class="text-muted"></span>
+            </label>
+            <input type="number" id="tauXY" class="form-control calculator-input" placeholder="τxy (MPa)">
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- Calculator Button -->
+        <button class="w-100 mb-3 calculator-btn" onclick="calculate()">Calculate</button>
+    </div>
+    <p>
+
+    </p>
+
+    <div class="d-flex justify-content-center mb-3">
+    <div class="col-md-4 col-12" id="results" style="display:none;"></div>
+</div>
+
+
+<div class="text-center">
+    <p>
+        
+    </p>
+
+    <div class="mb-2">
+        <label class="fw-bold d-block">Move Graph (σ-direction)</label>
+        <input type="range" id="panSlider" class="form-range w-50 mx-auto"
+               min="-400" max="400" value="0" oninput="redraw()">
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold d-block">Zoom (Scale)</label>
+        <input type="range" id="zoomSlider" class="form-range w-50 mx-auto"
+       min="0.5" max="2.5" step="0.1" value="1.5" oninput="redraw()">
+
+    </div>
+
+    <canvas id="canvas" width="1200" height="700"></canvas>
+</div>
+<p>
+
+</p>
+<div class="d-flex justify-content-center flex-wrap gap-2 mb-3" id="legend">
+    <span class="badge" id="legend-sigmaX" style="background-color: #e11d48; padding: 10px;">● σx</span>
+    <span class="badge" id="legend-sigmaY" style="background-color: #0ea5e9; padding: 10px;">● σy</span>
+    <span class="badge" id="legend-sigma1" style="background-color: #16a34a; padding: 10px;">● σ1</span>
+    <span class="badge" id="legend-sigma2" style="background-color: #f59e0b; padding: 10px;">● σ2</span>
+    <span class="badge" id="legend-tauMax" style="background-color: #8b5cf6; padding: 10px;">● τmax</span>
+    <span class="badge" id="legend-sigmaAvg" style="background-color: #6b7280; padding: 10px;">● C</span>
+</div>
+
+
+
+    <!-- OUTPUT PARAMETERS -->
+    <div class="section-box">
+        <h2>6. Output Parameters</h2>
+        <ul>
+            <li>Average normal stress (σavg)</li>
+            <li>Maximum principal stress (σ1)</li>
+            <li>Minimum principal stress (σ2)</li>
+            <li>Maximum shear stress (τmax)</li>
+            <li>Graphical representation of Mohr’s Circle</li>
+        </ul>
+    </div>
+
+    <!-- CONCLUSION -->
+    <div class="section-box mt-4">
+        <h2>7. Conclusion</h2>
+        <p>
+           Mohr’s Circle is an essential tool for visualizing and analyzing plane stress. It enables the identification of principal stresses, maximum shear stress, and critical planes efficiently and accurately.
+        </p>
+        <p style="font-weight: bold;">Applications:</p>
+          <ul>
+            <li>Structural Design: Ensures safety in beams, plates, and columns.</li>
+            <li>Mechanical Components: Evaluates stress in shafts, gears, and pressure vessels.</li>
+            <li>Failure Prediction: Highlights planes susceptible to yielding or fracture.</li>
+            <li>Education: Facilitates understanding of stress transformations and material behavior.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-4">
+        <hr>
+        <b>Developed by: Group 13 / Surjith T / Deborah Suresh / Muhammad Sarvar / Vasudev K S</b>
+    </footer>
+
+</div>
+
+<script>
+let storedData = null;
+let panOffset = 0;
+let zoomFactor = 1.5;
+
+
+function calculate() {
+    const sigmaX = parseFloat(document.getElementById("sigmaX").value);
+    const sigmaY = parseFloat(document.getElementById("sigmaY").value);
+    const tauXY = parseFloat(document.getElementById("tauXY").value);
+
+    if (isNaN(sigmaX) || isNaN(sigmaY) || isNaN(tauXY)) {
+        alert("Please enter all values");
+        return;
+    }
+
+    const sigmaAvg = (sigmaX + sigmaY) / 2;
+    const radius = Math.sqrt(((sigmaX - sigmaY) / 2) ** 2 + tauXY ** 2);
+    const sigma1 = sigmaAvg + radius;
+    const sigma2 = sigmaAvg - radius;
+
+    document.getElementById("results").style.display = "block";
+   const resultsDiv = document.getElementById("results");
+
+resultsDiv.classList.remove("d-none");
+resultsDiv.innerHTML = `
+    <h4 class="mb-3">Results</h4>
+    <p class="mb-1"><b>σavg</b> = ${sigmaAvg.toFixed(2)} MPa</p>
+    <p class="mb-1"><b>σ1</b> = ${sigma1.toFixed(2)} MPa</p>
+    <p class="mb-1"><b>σ2</b> = ${sigma2.toFixed(2)} MPa</p>
+    <p class="mb-0"><b>τmax</b> = ${radius.toFixed(2)} MPa</p>
+`;
+
+
+   storedData = { sigmaX, sigmaY, tauXY, sigmaAvg, radius, sigma1, sigma2 };
+   panOffset = 0;
+   document.getElementById("panSlider").value = 0;
+   drawMohrsCircle(storedData);
+
+    
+   
+    // Update legend with actual values
+document.getElementById("legend-sigmaX").innerText = `● σx: ${sigmaX.toFixed(2)} MPa`;
+document.getElementById("legend-sigmaY").innerText = `● σy: ${sigmaY.toFixed(2)} MPa`;
+document.getElementById("legend-sigma1").innerText = `● σ1: ${sigma1.toFixed(2)} MPa`;
+document.getElementById("legend-sigma2").innerText = `● σ2: ${sigma2.toFixed(2)} MPa`;
+document.getElementById("legend-tauMax").innerText = `● τmax: ${radius.toFixed(2)} MPa`;
+document.getElementById("legend-sigmaAvg").innerText = `● C: ${sigmaAvg.toFixed(2)} MPa`;
+
+}
+
+function redraw() {
+    if (!storedData) return;
+    panOffset = parseFloat(document.getElementById("panSlider").value);
+    zoomFactor = parseFloat(document.getElementById("zoomSlider").value);
+    drawMohrsCircle(storedData);
+}
+
+
+function drawMohrsCircle(d) {
+    const c = document.getElementById("canvas");
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    // --- Draw Grid ---
+    const gridSize = 50;
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= c.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, c.height);
+        ctx.stroke();
+    }
+    for (let y = 0; y <= c.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(c.width, y);
+        ctx.stroke();
+    }
+
+    // --- Axis and origin ---
+    const ox = c.width / 2 + panOffset;
+    const oy = c.height / 2;
+
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2;
+    // σ-axis
+    ctx.beginPath();
+    ctx.moveTo(0, oy);
+    ctx.lineTo(c.width, oy);
+    ctx.stroke();
+    // τ-axis
+    ctx.beginPath();
+    ctx.moveTo(ox, 0);
+    ctx.lineTo(ox, c.height);
+    ctx.stroke();
+
+    // Axis labels
+    ctx.fillStyle = "#111827";
+    ctx.font = "bold 20px Arial";
+    ctx.fillText("σ", c.width - 100, oy - 10);
+    ctx.save();
+    ctx.translate(ox + 30, c.height / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText("τ", 0, 0);
+    ctx.restore();
+
+    // --- Scale ---
+    const maxStress = Math.max(
+        Math.abs(d.sigma1),
+        Math.abs(d.sigma2),
+        Math.abs(d.tauXY),
+        1
+    );
+    const scale = ((c.height / 2.1) / maxStress) * zoomFactor;
+
+    // --- Diameter line (between σx, σy points) ---
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = "#94a3b8";
+    ctx.beginPath();
+    ctx.moveTo(ox + d.sigmaX * scale, oy - d.tauXY * scale);
+    ctx.lineTo(ox + d.sigmaY * scale, oy + d.tauXY * scale);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // --- Draw Mohr's Circle ---
+    ctx.strokeStyle = "#1e3a8a";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(ox + d.sigmaAvg * scale, oy, d.radius * scale, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    // --- Draw Points with values ---
+    drawPoint(ctx, ox + d.sigmaX * scale, oy - d.tauXY * scale, "σx", d.sigmaX, "#e11d48");
+    drawPoint(ctx, ox + d.sigmaY * scale, oy + d.tauXY * scale, "σy", d.sigmaY, "#0ea5e9");
+    drawPoint(ctx, ox + d.sigma1 * scale, oy, "σ1", d.sigma1, "#16a34a");
+    drawPoint(ctx, ox + d.sigma2 * scale, oy, "σ2", d.sigma2, "#f59e0b");
+    drawPoint(ctx, ox + d.sigmaAvg * scale, oy, "C", d.sigmaAvg, "#6b7280");
+    drawPoint(ctx, ox + d.sigmaAvg * scale, oy - d.radius * scale, "τmax", d.radius, "#8b5cf6");
+
+}
+
+
+
+function drawPoint(ctx, x, y, label, value, color) {
+    // Draw the point
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, 7, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Draw label + value next to the point
+    ctx.fillStyle = "#000";
+    ctx.font = "bold 13px Arial";
+    ctx.fillText(`${label}: ${value.toFixed(2)}`, x + 10, y - 10);
+}
+
+function drawEmptyAxes() {
+    const c = document.getElementById("canvas");
+    c.width = c.parentElement.offsetWidth * 0.95;
+    c.height = 0.6 * c.width;
+
+    const ctx = c.getContext("2d");
+
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    const ox = c.width / 2;
+    const oy = c.height / 2;
+
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2;
+
+    // σ-axis
+    ctx.beginPath();
+    ctx.moveTo(0, oy);
+    ctx.lineTo(c.width, oy);
+    ctx.stroke();
+
+    // τ-axis
+    ctx.beginPath();
+    ctx.moveTo(ox, 0);
+    ctx.lineTo(ox, c.height);
+    ctx.stroke();
+
+    // Axis labels
+    ctx.fillStyle = "#000";
+    ctx.font = "bold 14px Arial";
+    ctx.fillText("σ", c.width - 20, oy - 10);
+    ctx.fillText("τ", ox + 10, 20);
+}
+window.onload = () => {
+    document.getElementById("panSlider").value = 0;
+    document.getElementById("zoomSlider").value = 1.5;
+    drawEmptyAxes();
+};
+
+</script>
+
+</body>
+</html>
